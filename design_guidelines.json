@@ -1,0 +1,136 @@
+{
+  "theme": "LIGHT",
+  "archetype": "Archetype 4 (Swiss & High-Contrast) adapted for Industrial ERP",
+  "design_philosophy": "Fortress Dashboard / Bloomberg Terminal inspired. Information-dense, highly functional, and authoritative. Designed for factory operations managers who need fast data entry and clear status pipelines. Avoids consumer-grade playfulness; embraces industrial precision.",
+  "colors": {
+    "background": {
+      "default": "#F8F9FA",
+      "surface": "#FFFFFF",
+      "sidebar": "#0F172A"
+    },
+    "primary": {
+      "default": "#1E3A8A",
+      "hover": "#1E40AF",
+      "active": "#1D4ED8",
+      "text_on_primary": "#FFFFFF"
+    },
+    "text": {
+      "primary": "#0F172A",
+      "secondary": "#475569",
+      "tertiary": "#64748B",
+      "inverse": "#F8FAFC"
+    },
+    "borders": {
+      "default": "#E2E8F0",
+      "strong": "#CBD5E1",
+      "focus": "#2563EB"
+    },
+    "status": {
+      "success_bg": "#DCFCE7",
+      "success_text": "#166534",
+      "warning_bg": "#FEF3C7",
+      "warning_text": "#92400E",
+      "danger_bg": "#FEE2E2",
+      "danger_text": "#991B1B",
+      "info_bg": "#DBEAFE",
+      "info_text": "#1E40AF"
+    }
+  },
+  "typography": {
+    "fonts": {
+      "heading": "Cabinet Grotesk, sans-serif",
+      "body": "IBM Plex Sans, sans-serif",
+      "mono": "IBM Plex Mono, monospace"
+    },
+    "scale": {
+      "h1": "text-3xl font-bold tracking-tight",
+      "h2": "text-2xl font-semibold tracking-tight",
+      "h3": "text-lg font-semibold",
+      "body": "text-sm leading-relaxed",
+      "small": "text-xs font-medium uppercase tracking-wider",
+      "data": "text-sm font-mono"
+    },
+    "rules": [
+      "Use IBM Plex Sans for all body and tabular data to ensure readability of dense numbers.",
+      "Use Cabinet Grotesk strictly for page titles and major section headings.",
+      "Use IBM Plex Mono for PO Numbers, Challan IDs, and exact measurements (e.g., meters, pieces)."
+    ]
+  },
+  "spacing_and_layout": {
+    "grid_protocol": "MODE B: THE CONTROL ROOM GRID",
+    "sidebar_width": "w-64",
+    "header_height": "h-14",
+    "padding": {
+      "container": "p-6 lg:p-8",
+      "card": "p-4 sm:p-5"
+    },
+    "layout_rules": [
+      "No rounded corners above 4px (rounded-sm). Keep it sharp and technical.",
+      "Use 1px solid borders (border-slate-200) instead of shadows to separate dashboard widgets.",
+      "Tables must be dense (py-2 instead of py-4 on cells) to fit maximum data.",
+      "Forms should use responsive multi-column layouts (grid-cols-1 md:grid-cols-2 lg:grid-cols-3) to avoid long scrolling."
+    ]
+  },
+  "surface_styles": {
+    "cards": "bg-white border border-slate-200 rounded-sm shadow-none",
+    "sidebar": "bg-slate-900 text-white border-r border-slate-800",
+    "header": "bg-white/95 backdrop-blur-sm border-b border-slate-200 sticky top-0 z-40",
+    "inputs": "bg-white border border-slate-300 rounded-sm focus:ring-1 focus:ring-blue-600 focus:border-blue-600 text-sm",
+    "buttons": "rounded-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2"
+  },
+  "components": {
+    "table": "Shadcn Table. Use zebra striping (even:bg-slate-50). Add hover states on rows. Header text should be text-xs uppercase text-slate-500.",
+    "badges": "Square (rounded-none or rounded-sm). Use status colors defined in theme. Bold text.",
+    "tabs": "Shadcn Tabs. Underline style preferred over pill style to maintain industrial look.",
+    "alerts": "Used for Wastage > 5% or delayed inventory. Red border-l-4 with light red background.",
+    "kanban": "Horizontal flex container with connected steps. Gray for pending, Blue for active, Green for completed."
+  },
+  "icons": {
+    "library": "lucide-react",
+    "stroke_width": 1.5,
+    "size": "w-4 h-4 for inline text, w-5 h-5 for sidebar navigation"
+  },
+  "motion": {
+    "philosophy": "Utilitarian. No bouncy animations. Immediate feedback only.",
+    "transitions": "transition-colors duration-150 ease-in-out",
+    "hover": "Subtle background darken or border color change. No vertical translation (-translate-y-1 is forbidden here)."
+  },
+  "media": {
+    "images": [
+      {
+        "category": "login_background",
+        "url": "https://images.unsplash.com/photo-1768746350424-ee28a364dcf5?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2OTV8MHwxfHNlYXJjaHwxfHxnYXJtZW50JTIwZmFjdG9yeSUyMHRhaWxvcmluZ3xlbnwwfHx8fDE3Nzc3MzY3Mzl8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Man sewing at an industrial machine, providing context for the ERP domain."
+      },
+      {
+        "category": "texture_accent",
+        "url": "https://images.unsplash.com/photo-1770795946611-e60d748ca0ab?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjd8MHwxfHNlYXJjaHwxfHx0ZXh0aWxlJTIwZmFicmljJTIwdGV4dHVyZSUyMG1hY3JvfGVufDB8fHx8MTc3NzczNjczOXww&ixlib=rb-4.1.0&q=85",
+        "description": "Yellow textured fabric. Use with low opacity (5-10%) inside empty state containers."
+      },
+      {
+        "category": "logo_placeholder",
+        "url": "https://images.unsplash.com/photo-1651223969333-7a02ad74c4f0?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1NzZ8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMGdlb21ldHJpYyUyMGxvZ298ZW58MHx8fHwxNzc3NzM2NzQ1fDA&ixlib=rb-4.1.0&q=85",
+        "description": "Abstract geometric shape to serve as the company logo in sidebar."
+      }
+    ]
+  },
+  "page_structures": {
+    "Auth": "Split screen. Left 50% is image cover (login_background). Right 50% is clean white form with Google Auth button and minimal branding.",
+    "Dashboard": "Top row: 4 Metric Cards (Active POs, Fabric Stock, Pieces in Production, Alerts). Middle row: Wide table for 'Recent Active POs' showing progress bars. Bottom row: 50/50 split between 'Top Vendors' and 'Critical Alerts (Wastage)'.",
+    "PO_Master": "Top: Create New PO form spanning 2 columns. Includes 3 separate image dropzones for Dyeing/Printing/Embroidery refs. Bottom: Data table of all POs.",
+    "Fabric_Job_Work": "Split view. Left side: Outward/Inward Challan forms. Right side: Vendor Ledger and Wastage Alerts (highlights row in red if inward net meters < 95% of outward).",
+    "Cutting_Module": "Input field for meters -> auto calculates pieces. Table underneath to input size distributions (S, M, L, XL) ensuring they sum up to total pieces.",
+    "Embroidery_and_Stitching": "Kanban or List view of issued lots. Modals to 'Receive Lot' where user inputs OK vs Damaged pieces. Tailor assignment select dropdown.",
+    "Finishing": "Checklist UI for each PO. Columns for: Chain, Button, Collar, Laces, Press. Checkbox toggles. Button to 'Mark Ready for Pack'.",
+    "Billing": "Form to select Customer & PO. Radio toggle for GST / Non-GST. 'Generate PDF Invoice' main CTA."
+  },
+  "instructions_to_main_agent": [
+    "Follow the MODE B 'Control Room' grid layout for the dashboard. Maximize screen real estate. Every widget should have strict borders.",
+    "DO NOT use Inter font. Use Cabinet Grotesk for headings and IBM Plex Sans for body. Provide Google Fonts CDN links in index.html.",
+    "Ensure all buttons, form inputs, and key tabular data have `data-testid` attributes (e.g., `data-testid='po-submit-btn'`).",
+    "Implement a collapsible Sidebar to allow the tables to stretch full width on smaller screens.",
+    "For the 3 image uploads in PO Master, build a clean file dropzone UI with Shadcn components, don't just use native file input.",
+    "Color code the wastage alert: If wastage > 5%, text and badge MUST be bold red.",
+    "Use the provided image URLs exactly as they are. Do not use placeholder services."
+  ]
+}
