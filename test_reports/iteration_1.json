@@ -1,0 +1,36 @@
+{
+  "summary": "E2E backend testing of Garment ERP - all 7 modules + auth + dashboard. 21/21 pytest tests PASSED. Verified full pipeline: PO creation -> Vendor outward 100m -> Inward 90m (10% wastage alert triggered) -> Cutting (ready_to_cut decremented) -> Embroidery issue/receive (28 OK + 2 damaged) -> Stitching allot/receive (auto-created finishing record since finishing_included=False) -> Finishing tasks (chain/button/collar/laces/press) -> Pack (rejected before all tasks done, accepted after) -> GST invoice (correct subtotal/gst/total math) + Non-GST invoice -> PDF download (application/pdf, %PDF magic bytes verified) -> Vendor & Tailor ledgers auto-populated -> Dashboard stats with all required keys. PO uniqueness on color+design_code enforced. Cutting validates fabric_ready_to_cut sufficiency. Auth via Bearer session_token works (and 401 without).",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_erp_e2e.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "server.py is 799 lines - consider splitting into module files (auth.py, masters.py, po.py, jobwork.py, cutting.py, embroidery.py, stitching.py, finishing.py, billing.py, dashboard.py) for maintainability since the threshold is 700 lines.",
+    "create_invoice decrements pieces_packed by total_qty and sets PO status=Completed unconditionally - this can result in negative pieces_packed if invoice qty > packed pieces, and prematurely completes PO on partial invoicing. Consider validating qty <= pieces_packed and only marking Completed when pieces_sold == total cut pieces.",
+    "stitching_receive sets status='Completed' even if stitched_ok < total_pieces - it does not support partial receipts (unlike embroidery which has Partial Received). Multiple receive calls would also keep marking Completed and incrementing PO incorrectly.",
+    "auth_session uses synchronous `requests.get()` inside async endpoint - blocks event loop. Use httpx.AsyncClient.",
+    "PUT /api/pos accepts arbitrary Dict[str, Any] without Pydantic validation - allows clients to overwrite computed fields like fabric_in_stock, pieces_cut, etc. Should use a restricted update model.",
+    "make_party_endpoints PUT does not raise 404 if id missing - it silently no-ops then returns the (potentially stale or None) doc; check matched_count.",
+    "Embroidery 'received' counter and PO movements use the delta passed in each call - re-receiving the same emb after Completed could over-decrement pieces_with_embroidery (no idempotency guard).",
+    "Stitching receive's lock check only rejects when there are non-Completed embroidery rows for the PO; it does not verify enough pieces_ready_for_stitching exist for the requested sizes - allowing over-allocation."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_erp_e2e.py"
+  ],
+  "success_rate": {"backend": "100%", "frontend": "N/A (skipped per request)"},
+  "test_credentials": "Seeded session token via mongosh; admin role user. Token: test_session_1777737318799",
+  "seed_data_creation": "1 admin user + session in test_database; created TEST_Vendor, TEST_Customer, TEST_Tailor, 1 PO with full pipeline data, 2 invoices, vendor+tailor ledger entries.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "All 21 backend tests pass on first run. Reusable test file at /app/backend/tests/test_erp_e2e.py - just set TEST_SESSION_TOKEN env var (seed via mongosh script in /app/auth_testing.md). Frontend not tested per request."
+}

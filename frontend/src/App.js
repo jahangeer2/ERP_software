@@ -1,54 +1,61 @@
-import { useEffect } from "react";
 import "@/App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import axios from "axios";
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
+import { AuthProvider } from "@/context/AuthContext";
+import { Toaster } from "@/components/ui/sonner";
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
+import LoginPage from "@/pages/LoginPage";
+import AuthCallback from "@/pages/AuthCallback";
+import ProtectedRoute from "@/components/ProtectedRoute";
+import Layout from "@/components/Layout";
 
-const Home = () => {
-  const helloWorldApi = async () => {
-    try {
-      const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
-    }
-  };
+import Dashboard from "@/pages/Dashboard";
+import POMaster from "@/pages/POMaster";
+import JobWork from "@/pages/JobWork";
+import Cutting from "@/pages/Cutting";
+import Embroidery from "@/pages/Embroidery";
+import Stitching from "@/pages/Stitching";
+import Finishing from "@/pages/Finishing";
+import Billing from "@/pages/Billing";
+import Ledgers from "@/pages/Ledgers";
+import MasterParty from "@/pages/MasterParty";
 
-  useEffect(() => {
-    helloWorldApi();
-  }, []);
-
+function AppRouter() {
+  const location = useLocation();
+  if (location.hash?.includes("session_id=")) {
+    return <AuthCallback />;
+  }
   return (
-    <div>
-      <header className="App-header">
-        <a
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
-    </div>
+    <Routes>
+      <Route path="/login" element={<LoginPage />} />
+      <Route element={<ProtectedRoute><Layout /></ProtectedRoute>}>
+        <Route path="/" element={<Navigate to="/dashboard" replace />} />
+        <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/pos" element={<POMaster />} />
+        <Route path="/jobwork" element={<JobWork />} />
+        <Route path="/cutting" element={<Cutting />} />
+        <Route path="/embroidery" element={<Embroidery />} />
+        <Route path="/stitching" element={<Stitching />} />
+        <Route path="/finishing" element={<Finishing />} />
+        <Route path="/billing" element={<Billing />} />
+        <Route path="/ledgers" element={<Ledgers />} />
+        <Route path="/vendors" element={<MasterParty kind="vendors" title="Vendors" />} />
+        <Route path="/customers" element={<MasterParty kind="customers" title="Customers" />} />
+        <Route path="/tailors" element={<MasterParty kind="tailors" title="Tailors" />} />
+      </Route>
+      <Route path="*" element={<Navigate to="/dashboard" replace />} />
+    </Routes>
   );
-};
+}
 
-function App() {
+export default function App() {
   return (
     <div className="App">
       <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Home />}>
-            <Route index element={<Home />} />
-          </Route>
-        </Routes>
+        <AuthProvider>
+          <AppRouter />
+          <Toaster position="top-right" richColors />
+        </AuthProvider>
       </BrowserRouter>
     </div>
   );
 }
-
-export default App;
